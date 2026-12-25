@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maislaser by Ana Hickmann — Site Conceito Interativo 3D</title>
+  <meta name="description" content="Experiência conceitual interativa em Three.js para a Maislaser by Ana Hickmann: depilação a laser definitiva, protocolos dermato estéticos Omer e rejuvenescimento RF 3D." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+</head>
+<body data-variant="laser">
+  <!-- Background ambient glow + subtle film grain -->
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Maislaser by Ana Hickmann">
+        <img src="assets/img/logo-maislaser-white.png" alt="Maislaser by Ana Hickmann" />
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#tecnologia">Tecnologia</a>
+        <a href="#tratamentos">Tratamentos</a>
+        <a href="#pelometro">Pelômetro</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#midia">Mídia</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#unidades">Unidades</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-pill btn-pill-primary" data-open-booking>Avaliação gratuita</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <a href="#tecnologia">Tecnologia</a>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#pelometro">Pelômetro</a>
+      <a href="#vantagens">Vantagens</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#midia">Mídia</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#unidades">Unidades</a>
+      <button class="btn-pill btn-pill-primary" data-open-booking>Agendar avaliação gratuita</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO CONCEITO (Palavra gigante + Three.js Crystal + Ana Hickmann Cutout + Parallax + Seletor) -->
+    <section class="hero" id="hero">
+      <!-- Three.js WebGL Canvas -->
+      <canvas id="three-hero-canvas" class="three-canvas" aria-hidden="true"></canvas>
+
+      <!-- Floating parallax elements (scattered individually around viewport, never grouped) -->
+      <div class="parallax-layer" aria-hidden="true">
+        <div class="float-el float-orb orb-1" data-depth="0.92"></div>
+        <div class="float-el float-ring ring-1" data-depth="0.65"></div>
+        <div class="float-el float-shard shard-1" data-depth="0.82"></div>
+        <div class="float-el float-orb orb-2" data-depth="0.32"></div>
+        <div class="float-el float-shard shard-2" data-depth="0.54"></div>
+        <div class="float-el float-ring ring-2" data-depth="0.88"></div>
+        <div class="float-el float-dot dot-1" data-depth="0.45"></div>
+        <div class="float-el float-dot dot-2" data-depth="0.76"></div>
+      </div>
+
+      <!-- Giant Wordmark behind the cutout -->
+      <div class="hero-giant-wrap" aria-hidden="true">
+        <span class="hero-giant-word" id="heroGiantWord">LASER</span>
+      </div>
+
+      <!-- Main Hero Subject (Cutout in front of giant word + soft wall shadow at 1/4 parallax) -->
+      <div class="hero-subject-stage">
+        <img
+          src="assets/img/ana-hickmann-cutout.png"
+          alt=""
+          class="hero-subject-shadow float-el"
+          data-depth="0.12"
+          aria-hidden="true"
+        />
+        <img
+          src="assets/img/ana-hickmann-cutout.png"
+          alt="Ana Hickmann — Maislaser"
+          class="hero-subject-img float-el"
+          data-depth="0.48"
+        />
+      </div>
+
+      <!-- Foreground Copy & Variation Switcher -->
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <p class="hero-kicker" id="heroKicker">Maislaser by Ana Hickmann</p>
+          <h1 class="hero-title" id="heroTitle">Pele livre com precisão de safira.</h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Depilação a laser definitiva com resfriamento por contato. Segura, confortável e calibrada para todos os tons de pele — inclusive bronzeadas.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn-pill btn-pill-light" data-open-booking>Agendar avaliação gratuita</button>
+            <a href="#pelometro" class="btn-pill btn-pill-ghost">Calcular economia</a>
+          </div>
+        </div>
+
+        <div class="hero-metrics" aria-label="Destaques da tecnologia">
+          <div class="metric-item">
+            <strong id="metricOneVal">100%</strong>
+            <span id="metricOneLabel">Todos os fototipos</span>
+          </div>
+          <div class="metric-item">
+            <strong id="metricTwoVal">22+</strong>
+            <span id="metricTwoLabel">Protocolos Omer</span>
+          </div>
+          <div class="metric-item">
+            <strong id="metricThreeVal">RF 3D</strong>
+            <span id="metricThreeLabel">Colágeno profundo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Variation Switcher (changes background color, giant word, copy & Three.js lighting) -->
+      <div class="variant-switcher" role="tablist" aria-label="Escolha o tratamento">
+        <button class="variant-btn active" role="tab" aria-selected="true" data-select-variant="laser">
+          <span class="variant-dot" style="--dot:#26b6b4"></span>
+          <span>Depilação a laser</span>
+        </button>
+        <button class="variant-btn" role="tab" aria-selected="false" data-select-variant="omer">
+          <span class="variant-dot" style="--dot:#d4a24c"></span>
+          <span>Dermato estéticos</span>
+        </button>
+        <button class="variant-btn" role="tab" aria-selected="false" data-select-variant="reju">
+          <span class="variant-dot" style="--dot:#e49aa6"></span>
+          <span>Rejuvenescimento RF 3D</span>
+        </button>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Role para explorar</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 2. COMO FUNCIONA NA PRÁTICA (Substitui o diagrama abstrato por fotos reais + 3 passos claros) -->
+    <section class="journey-section" id="tecnologia">
+      <div class="container">
+        <div class="section-head">
+          <h2>Como funciona na prática</h2>
+          <p>Três etapas simples, seguras e fáceis de entender — do primeiro contato à pele livre e renovada.</p>
+        </div>
+
+        <div class="journey-grid">
+          <div class="journey-steps" role="tablist" aria-label="Etapas do tratamento">
+            <button type="button" class="journey-step-btn is-active" role="tab" aria-selected="true" data-journey-step="0">
+              <span class="j-num">01</span>
+              <div class="j-text">
+                <h3>Resfriamento por contato</h3>
+                <p>A ponteira de safira resfria a pele antes do disparo, trazendo conforto superior e proteção térmica para todos os tons de pele.</p>
+                <span class="j-chip">Confortável até em peles bronzeadas</span>
+              </div>
+            </button>
+
+            <button type="button" class="journey-step-btn" role="tab" aria-selected="false" data-journey-step="1">
+              <span class="j-num">02</span>
+              <div class="j-text">
+                <h3>Aplicação rápida e precisa</h3>
+                <p>A luz age diretamente na raiz do pelo (ou no pigmento, nos protocolos Omer), ajudando a eliminar pelos encravados e foliculite.</p>
+                <span class="j-chip">Sem agredir a pele ao redor</span>
+              </div>
+            </button>
+
+            <button type="button" class="journey-step-btn" role="tab" aria-selected="false" data-journey-step="2">
+              <span class="j-num">03</span>
+              <div class="j-text">
+                <h3>Pele livre, firme e luminosa</h3>
+                <p>Resultados progressivos e duradouros — e com o rejuvenescimento RF 3D, estímulo natural de colágeno para uma aparência mais firme.</p>
+                <span class="j-chip">Resultado duradouro e seguro</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="journey-visual-frame">
+            <img src="assets/img/laser-studio-render.jpg" alt="Ponteira de safira com resfriamento por contato Maislaser" class="journey-img is-active" data-journey-img="0" />
+            <img src="assets/img/tratamento-laser.png" alt="Aplicação clínica de depilação a laser Maislaser" class="journey-img" data-journey-img="1" loading="lazy" />
+            <img src="assets/img/tratamento-reju.png" alt="Resultado e tratamento de rejuvenescimento RF 3D Maislaser" class="journey-img" data-journey-img="2" loading="lazy" />
+            <div class="journey-caption" id="journeyCaption">
+              <strong>Etapa 01 · Conforto térmico</strong>
+              <span>Ponteira de safira refrigerada que protege a pele em cada pulso.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ESCOLHA O SEU (Linha de tratamentos com fotos reais + sombra na parede) -->
+    <section class="treatments-section" id="tratamentos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Escolha o seu protocolo</h2>
+          <p>Três frentes de alta tecnologia para pele livre de pelos, renovação dermatológica e firmeza duradoura.</p>
+        </div>
+
+        <div class="treatments-grid">
+          <article class="treatment-card" data-variant-card="laser">
+            <div class="card-media">
+              <div class="card-shadow" aria-hidden="true"></div>
+              <img src="assets/img/tratamento-laser.png" alt="Sessão de depilação a laser Maislaser" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Depilação a laser</h3>
+              <p>Eliminação definitiva dos pelos com tecnologia de ponta que atende todos os fototipos de pele, inclusive bronzeadas. Áreas femininas e masculinas.</p>
+              <ul class="card-list">
+                <li>Axilas, virilha, pernas e rosto</li>
+                <li>Barba, peito e costas (dorsal, lombar, nuca e ombros)</li>
+                <li>Sistema protetor com resfriamento por contato</li>
+              </ul>
+              <div class="card-actions">
+                <button class="btn-pill btn-pill-primary" data-apply-variant="laser">Ver no palco 3D</button>
+                <button class="btn-link" data-open-booking="Depilação a laser">Agendar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="treatment-card" data-variant-card="omer">
+            <div class="card-media">
+              <div class="card-shadow" aria-hidden="true"></div>
+              <img src="assets/img/tratamento-omer.png" alt="Tratamento dermato estético Omer ND-Yag Maislaser" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Dermato estéticos (Omer)</h3>
+              <p>22 novas soluções de alta tecnologia com laser ND-Yag para cuidados avançados da pele, remoção de pigmentos e rejuvenescimento.</p>
+              <ul class="card-list">
+                <li>Remoção de tatuagens pretas, coloridas e cover-up</li>
+                <li>Remoção de micropigmentação de sobrancelhas</li>
+                <li>Tratamento de manchas, cicatrizes e acne</li>
+              </ul>
+              <div class="card-actions">
+                <button class="btn-pill btn-pill-primary" data-apply-variant="omer">Ver no palco 3D</button>
+                <button class="btn-link" data-open-booking="Dermato estéticos (Omer)">Agendar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="treatment-card" data-variant-card="reju">
+            <div class="card-media">
+              <div class="card-shadow" aria-hidden="true"></div>
+              <img src="assets/img/tratamento-reju.png" alt="Tratamento de rejuvenescimento RF 3D Maislaser" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Rejuvenescimento RF 3D</h3>
+              <p>Tecnologia não invasiva com múltiplos eletrodos que atua de forma volumétrica para reativar a produção natural de colágeno.</p>
+              <ul class="card-list">
+                <li>Efeito lifting natural sem cirurgia</li>
+                <li>Redução de linhas finas e flacidez</li>
+                <li>Textura uniforme e pele mais luminosa</li>
+              </ul>
+              <div class="card-actions">
+                <button class="btn-pill btn-pill-primary" data-apply-variant="reju">Ver no palco 3D</button>
+                <button class="btn-link" data-open-booking="Rejuvenescimento RF 3D">Agendar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Studio Macro Showcase -->
+        <div class="studio-showcase" id="studioShowcase">
+          <div class="studio-visual">
+            <img src="assets/img/laser-studio-render.jpg" alt="Ponteira de safira com resfriamento por contato Maislaser" id="studioRenderImg" loading="lazy" />
+          </div>
+          <div class="studio-copy">
+            <h2>Tecnologia clínica pensada para o conforto</h2>
+            <p>
+              Enquanto métodos temporários como cera e lâmina causam irritação, foliculite e gastos recorrentes, o equipamento da Maislaser combina precisão óptica com proteção térmica em cada pulso.
+            </p>
+            <div class="body-areas">
+              <div class="area-tabs" role="tablist">
+                <button class="area-tab active" data-area-tab="feminino">Áreas femininas</button>
+                <button class="area-tab" data-area-tab="masculino">Áreas masculinas</button>
+              </div>
+              <div class="area-chips" id="areaChips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PELÔMETRO INTERATIVO (Calculadora real do site maislaser.com.br/pelometro/) -->
+    <section class="pelometro-section" id="pelometro">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pelômetro: quanto você já gastou?</h2>
+          <p>Compare o custo acumulado de lâminas e cera ao longo da vida com a liberdade definitiva da depilação a laser.</p>
+        </div>
+
+        <div class="pelometro-grid">
+          <div class="pelometro-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="inputAnos">Há quantos anos você se depila?</label>
+                <strong id="valAnos">12 anos</strong>
+              </div>
+              <input type="range" id="inputAnos" min="1" max="50" value="12" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="inputLaminas">Quantas lâminas usa por mês?</label>
+                <strong id="valLaminas">4 lâminas</strong>
+              </div>
+              <input type="range" id="inputLaminas" min="0" max="12" value="4" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="inputCera">Quantas regiões depila com cera/mês?</label>
+                <strong id="valCera">3 regiões</strong>
+              </div>
+              <input type="range" id="inputCera" min="0" max="8" value="3" />
+            </div>
+
+            <p class="pelometro-note">
+              Estimativa baseada em médias de mercado (lâmina R$ 9/unid. e cera R$ 45/região por sessão). No site oficial, 50 anos de cera em 3 regiões podem ultrapassar R$ 48.000,00.
+            </p>
+          </div>
+
+          <div class="pelometro-result">
+            <div class="compare-cards">
+              <div class="compare-item">
+                <img src="assets/img/lamina.jpg" alt="Depilação com lâmina" loading="lazy" />
+                <div>
+                  <span>Gasto com lâmina</span>
+                  <strong id="totalLamina">R$ 5.184</strong>
+                </div>
+              </div>
+              <div class="compare-item">
+                <img src="assets/img/cera.jpg" alt="Depilação com cera" loading="lazy" />
+                <div>
+                  <span>Gasto com cera</span>
+                  <strong id="totalCera">R$ 19.440</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-highlight">
+              <span>Economia potencial com métodos temporários</span>
+              <div class="result-big" id="totalGasto">R$ 24.624</div>
+              <div class="result-bar-wrap" aria-hidden="true">
+                <div class="result-bar bar-lamina" id="barLamina"></div>
+                <div class="result-bar bar-cera" id="barCera"></div>
+              </div>
+              <p class="result-summary">Em mais <strong id="projecao10">R$ 20.520</strong> nos próximos 10 anos se continuar usando cera e lâmina.</p>
+              <button class="btn-pill btn-pill-light" data-open-booking="Avaliação gratuita (Pelômetro)">Quero minha avaliação gratuita</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VANTAGENS & CLUBE MAIS -->
+    <section class="advantages-section" id="vantagens">
+      <div class="container">
+        <div class="advantages-layout">
+          <div class="advantages-copy">
+            <h2>Cliente Maislaser sempre tem mais vantagens</h2>
+            <p>Do primeiro disparo ao resultado final, você conta com segurança clínica, acompanhamento especializado e benefícios exclusivos.</p>
+            <div class="advantages-list">
+              <div class="adv-item">
+                <h3>Resultado definitivo</h3>
+                <p>Cauteriza a raiz do pelo para reduzir de forma duradoura o crescimento e eliminar a foliculite.</p>
+              </div>
+              <div class="adv-item">
+                <h3>Todos os tons de pele</h3>
+                <p>Parâmetros ajustados para fototipos claros, morenos e negros, inclusive peles bronzeadas.</p>
+              </div>
+              <div class="adv-item">
+                <h3>Clube Mais</h3>
+                <p>Descontos exclusivos em parceiros e condições especiais para clientes em tratamento.</p>
+              </div>
+              <div class="adv-item">
+                <h3>Tratamento garantido</h3>
+                <p>Protocolos acompanhados por especialistas em unidades presentes em todo o Brasil.</p>
+              </div>
+            </div>
+          </div>
+          <div class="advantages-badges">
+            <div class="badge-frame">
+              <img src="assets/img/clube-mais.png" alt="Clube Mais Maislaser" loading="lazy" />
+            </div>
+            <div class="badge-frame">
+              <img src="assets/img/tratamento-garantido.png" alt="Tratamento Garantido Maislaser" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOBRE A MAISLASER (Liderança, Missão, Visão, Valores) -->
+    <section class="about-section" id="sobre">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sobre a Maislaser</h2>
+          <p>Uma rede de clínicas do Grupo Kalaes unida à credibilidade de Ana Hickmann, construída para oferecer a melhor solução em depilação a laser e estética avançada.</p>
+        </div>
+
+        <div class="about-hd-showcase">
+          <div class="about-group-photo">
+            <img src="assets/img/midia-socios.png" alt="Sidney Kalaes, Ana Hickmann e Wlamir Bello — sócios da Maislaser" />
+            <span class="about-photo-caption">Da esq. para a dir.: Sidney Kalaes, Ana Hickmann e Wlamir Bello</span>
+          </div>
+
+          <div class="leaders-list">
+            <article class="leader-card-clean">
+              <span class="leader-role">Sócia e embaixadora</span>
+              <h3>Ana Hickmann</h3>
+              <p>Traz rigor estético, proximidade com o público e compromisso com autoestima e bem-estar em cada clínica da rede.</p>
+            </article>
+            <article class="leader-card-clean">
+              <span class="leader-role">Presidente do Grupo Kalaes</span>
+              <h3>Sidney Kalaes</h3>
+              <p>Referência em franchising no Brasil, lidera a expansão sólida e o padrão de excelência operacional das franquias.</p>
+            </article>
+            <article class="leader-card-clean">
+              <span class="leader-role">Fundador e sócio diretor</span>
+              <h3>Wlamir Bello</h3>
+              <p>Especialista em gestão e estratégia, atua à frente da inovação tecnológica, protocolos clínicos e experiência do cliente.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="mvv-strip">
+          <div>
+            <h3>Missão</h3>
+            <p>Democratizar o acesso a tratamentos a laser seguros, eficazes e confortáveis para todas as pessoas.</p>
+          </div>
+          <div>
+            <h3>Visão</h3>
+            <p>Ser referência absoluta em depilação a laser e estética avançada no Brasil e no mundo.</p>
+          </div>
+          <div>
+            <h3>Sustentabilidade</h3>
+            <p>Escolher a Maislaser também reduz o descarte contínuo de lâminas plásticas, cera e papéis no meio ambiente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SAIU NA MÍDIA & BLOG -->
+    <section class="media-section" id="midia">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mundo da depilação a laser</h2>
+          <p>Dicas de cuidados com a pele, novidades tecnológicas e destaques da Maislaser na imprensa.</p>
+        </div>
+
+        <div class="media-grid">
+          <a href="https://maislaser.com.br/beneficios-da-depilacao-a-laser-para-diferentes-tipos-de-pele/" target="_blank" rel="noopener" class="media-card">
+            <div class="media-img"><img src="assets/img/blog-maes.png" alt="Benefícios da Depilação a Laser para Diferentes Tipos de Pele" loading="lazy" /></div>
+            <div class="media-body">
+              <span class="media-tag">Blog</span>
+              <h3>Benefícios da depilação a laser para diferentes tipos de pele</h3>
+            </div>
+          </a>
+          <a href="https://maislaser.com.br/saiu-na-midia-13-duvidas-comuns-sobre-o-tratamento-de-remocao-de-tatuagem-com-laser/" target="_blank" rel="noopener" class="media-card">
+            <div class="media-img"><img src="assets/img/midia-tatuagem.png" alt="13 dúvidas sobre remoção de tatuagem com laser" loading="lazy" /></div>
+            <div class="media-body">
+              <span class="media-tag">Saiu na mídia</span>
+              <h3>13 dúvidas comuns sobre remoção de tatuagem com laser</h3>
+            </div>
+          </a>
+          <a href="https://maislaser.com.br/presentes-de-dia-das-maes-que-nao-parecem-presentes-mas-sao/" target="_blank" rel="noopener" class="media-card">
+            <div class="media-img"><img src="assets/img/blog-peles.png" alt="Presentes de autocuidado" loading="lazy" /></div>
+            <div class="media-body">
+              <span class="media-tag">Autocuidado</span>
+              <h3>Presentes que não parecem presentes (mas são!)</h3>
+            </div>
+          </a>
+          <a href="https://maislaser.com.br/saiu-na-midia-maislaser-by-ana-hickmann-e-clube04-pet-store-participam-da-franchise4u/" target="_blank" rel="noopener" class="media-card">
+            <div class="media-img"><img src="assets/img/midia-socios.png" alt="Maislaser na Franchise4U" loading="lazy" /></div>
+            <div class="media-body">
+              <span class="media-tag">Expansão</span>
+              <h3>Maislaser by Ana Hickmann participa da Franchise4U</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ INTERATIVO -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <h2>Perguntas frequentes</h2>
+          <p>Respostas diretas sobre segurança, conforto, custo-benefício e resultados.</p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="true">
+              <span>A depilação a laser é cara em relação a outras técnicas?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>O custo da depilação a laser é mais vantajoso a médio e longo prazo. Uma pessoa que faz axilas, virilha e meia perna com cera por 50 anos (600 meses × R$ 80) gasta cerca de R$ 48.000,00 — além de tempo e desconforto contínuo.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>O tratamento atende todos os tons de pele?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>Sim. Os equipamentos utilizados na Maislaser são calibrados para atender todos os fototipos de pele com segurança e eficácia, inclusive peles negras e bronzeadas.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Depilação a laser dói?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>O sistema de resfriamento por contato protege a superfície da pele e reduz significativamente o desconforto, tornando a sessão rápida e bem mais confortável do que a cera quente.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Como funciona a remoção de tatuagem e micropigmentação?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>Nos protocolos dermato estéticos (Omer), o laser ND-Yag fragmenta os pigmentos pretos, coloridos e cover-up com feixes de alta intensidade para eliminação gradual e segura pelo próprio organismo.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>O que é o rejuvenescimento RF 3D?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>É um procedimento não invasivo que usa radiofrequência 3D com múltiplos eletrodos de forma volumétrica para reativar a produção natural de colágeno, suavizar linhas finas e devolver firmeza à pele.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. UNIDADES & AGENDAMENTO -->
+    <section class="units-section" id="unidades">
+      <div class="container">
+        <div class="units-panel">
+          <div class="units-left">
+            <h2>Encontre uma unidade perto de você</h2>
+            <p>Mais de uma centena de clínicas espalhadas pelo Brasil. Busque sua cidade e agende uma avaliação gratuita pelo WhatsApp.</p>
+            <div class="units-search-wrap">
+              <input type="search" id="unitSearch" placeholder="Buscar cidade ou estado (ex.: Brasília, São Paulo, BH...)" aria-label="Buscar unidade Maislaser" />
+            </div>
+            <div class="units-list" id="unitsList"></div>
+          </div>
+          <div class="units-right">
+            <div class="cta-card">
+              <h3>Avaliação gratuita</h3>
+              <p>Converse com um especialista e descubra o protocolo ideal para o seu tipo de pele e objetivo.</p>
+              <button class="btn-pill btn-pill-primary" data-open-booking="Avaliação gratuita">Agendar agora</button>
+              <a href="https://wa.me/5511933291384" target="_blank" rel="noopener" class="btn-pill btn-pill-ghost">Falar no WhatsApp</a>
+              <span class="sac-hours">Atendimento SAC: Segunda à Sexta, das 09h às 18h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. RODAPÉ COM TEXTO COM TEXTURA REVELADO NA ROLAGEM (site-conceito §4) -->
+  <footer class="site-footer" id="footerRevealSection">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <a href="#sobre">Sobre a Maislaser</a>
+          <a href="#tratamentos">Tratamentos</a>
+          <a href="#pelometro">Pelômetro</a>
+          <a href="https://franquia.sejafranqueadomaislaser.com.br" target="_blank" rel="noopener">Seja um franqueado</a>
+        </div>
+        <div class="footer-col">
+          <h4>Atendimento</h4>
+          <a href="https://maislaser.com.br/sac/" target="_blank" rel="noopener">SAC</a>
+          <a href="https://wa.me/5511933291384" target="_blank" rel="noopener">WhatsApp Oficial</a>
+          <a href="#faq">Perguntas frequentes</a>
+          <a href="#unidades">Unidades</a>
+        </div>
+        <div class="footer-col">
+          <h4>Siga-nos</h4>
+          <a href="https://www.instagram.com/maislaserbyanahickmann/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.youtube.com/channel/UCPRx57GgZFPpw_6ZK00FD4w" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.tiktok.com/@maislaserbyanahickmann?lang=pt-BR" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.linkedin.com/company/maislaserdepilacao/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="footer-col footer-group">
+          <span>Uma empresa do</span>
+          <img src="assets/img/gk-white.png" alt="Grupo Kalaes" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Wordmark do rodapé -->
+      <div class="footer-textured-logo" aria-label="Maislaser">
+        <span class="footer-wordmark">MAISLASER</span>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="concept-disclaimer">Site conceito criado para demonstração. Não é o site oficial da marca.</p>
+        <p class="footer-links">
+          <a href="https://maislaser.com.br/politica-de-privacidade-maislaser/" target="_blank" rel="noopener">Privacidade</a>
+          <a href="https://maislaser.com.br/termo-lgpd-maislaser/" target="_blank" rel="noopener">LGPD</a>
+          <a href="https://maislaser.com.br/seguranca/" target="_blank" rel="noopener">Segurança</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="bookingClose" aria-label="Fechar janela">&times;</button>
+      <h3 id="bookingModalTitle">Agendar avaliação gratuita</h3>
+      <p class="modal-desc">Preencha seus dados para montar uma mensagem rápida direto para o atendimento WhatsApp da Maislaser.</p>
+      <form id="bookingForm">
+        <label class="field">
+          <span>Nome completo</span>
+          <input type="text" id="bookName" required placeholder="Seu nome" />
+        </label>
+        <label class="field">
+          <span>WhatsApp</span>
+          <input type="tel" id="bookPhone" required placeholder="(11) 99999-9999" />
+        </label>
+        <label class="field">
+          <span>Tratamento de interesse</span>
+          <select id="bookTreatment">
+            <option value="Depilação a laser">Depilação a laser</option>
+            <option value="Dermato estéticos (Omer)">Dermato estéticos (Omer / ND-Yag)</option>
+            <option value="Rejuvenescimento RF 3D">Rejuvenescimento RF 3D</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Cidade / Unidade preferida</span>
+          <input type="text" id="bookUnit" placeholder="Ex.: São Bernardo do Campo" />
+        </label>
+        <button type="submit" class="btn-pill btn-pill-primary modal-submit">Continuar no WhatsApp</button>
+      </form>
+      <p class="modal-feedback" id="bookingFeedback" role="status"></p>
+    </div>
+  </div>
+
+  <script src="js/three-scene.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
